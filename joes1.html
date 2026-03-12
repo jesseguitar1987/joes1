@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joe's Hotdogs Menu</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid black;
+            width: 320px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Joe's Hotdogs</h1>
+
+    <div class="menu-section">
+        <h2>Part 1 - Associative Array</h2>
+        <div id="part1"></div>
+    </div>
+
+    <div class="menu-section">
+        <h2>Part 2 - Object</h2>
+        <div id="part2"></div>
+    </div>
+
+    <div class="menu-section">
+        <h2>Part 3 - Class</h2>
+        <div id="part3"></div>
+    </div>
+
+    <script>
+        // Part 1
+        var menuArray = [];
+        menuArray["hotdogs"] = 4.00;
+        menuArray["fries"] = 3.50;
+        menuArray["soda"] = 1.50;
+        menuArray["sauerkraut"] = 1.00;
+
+        var output1 = "<ul>";
+        for (var item in menuArray) {
+            output1 += "<li>" + item + " - $" + menuArray[item].toFixed(2) + "</li>";
+        }
+        output1 += "</ul>";
+        document.getElementById("part1").innerHTML = output1;
+
+
+        // Part 2
+        var menuObject = {
+            hotdogs: 4.00,
+            fries: 3.50,
+            soda: 1.50,
+            sauerkraut: 1.00
+        };
+
+        var output2 = "<ul>";
+        for (var item in menuObject) {
+            output2 += "<li>" + item + " - $" + menuObject[item].toFixed(2) + "</li>";
+        }
+        output2 += "</ul>";
+        document.getElementById("part2").innerHTML = output2;
+
+
+        // Part 3
+        function Food(name, price) {
+            this.name = name;
+            this.price = price;
+        }
+
+        var foods = [
+            new Food("hotdogs", 4.00),
+            new Food("fries", 3.50),
+            new Food("soda", 1.50),
+            new Food("sauerkraut", 1.00)
+        ];
+
+        var output3 = "<ul>";
+        for (var i = 0; i < foods.length; i++) {
+            output3 += "<li>" + foods[i].name + " - $" + foods[i].price.toFixed(2) + "</li>";
+        }
+        output3 += "</ul>";
+        document.getElementById("part3").innerHTML = output3;
+    </script>
+</body>
+</html>
